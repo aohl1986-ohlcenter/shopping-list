@@ -1,0 +1,26 @@
+{
+  "name": "shopping-list",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Full-Stack-Einkaufsliste \u2014 React, Express, MongoDB",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w shared",
+    "dev": "npm run build:shared && concurrently -n server,client -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build:shared && npm run build -w server && npm run build -w client",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w server && npm run typecheck -w client",
+    "start": "npm run start -w server",
+    "smoke": "npm run build:shared && npm run smoke -w server",
+    "dev:db": "npm run dev:db -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
