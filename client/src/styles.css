@@ -1,0 +1,314 @@
+/*
+  Bewusst ohne UI-Bibliothek: Die App hat sechs Elemente. Ein Framework
+  brächte hier mehr Abhängigkeit als Nutzen. Alle Farben liegen als
+  Custom Properties vor, damit der Dunkelmodus nur die Werte austauscht.
+*/
+
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --border: #e3e5e9;
+  --text: #16181d;
+  --text-muted: #6b7280;
+  --accent: #2f6bff;
+  --accent-contrast: #ffffff;
+  --danger: #c0392b;
+  --danger-bg: #fdecea;
+  --shadow: 0 1px 2px rgb(16 18 29 / 6%), 0 8px 24px rgb(16 18 29 / 8%);
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101218;
+    --surface: #191c24;
+    --border: #2a2e39;
+    --text: #eef0f4;
+    --text-muted: #9aa1ae;
+    --accent: #6b96ff;
+    --accent-contrast: #0d1117;
+    --danger: #ff8a7a;
+    --danger-bg: #3a1f1c;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(16px, 5vw, 56px) 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(20px, 4vw, 32px);
+}
+
+.card__header {
+  margin-bottom: 20px;
+}
+
+.card__title {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+
+.card__subtitle {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Formular ---------- */
+
+.add-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.add-form__input {
+  flex: 1 1 auto;
+  min-width: 0; /* ohne das sprengt das Input auf schmalen Displays den Flex-Container */
+  padding: 11px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.add-form__input::placeholder {
+  color: var(--text-muted);
+}
+
+.add-form__input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  font: inherit;
+  font-weight: 500;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease, color 0.15s ease;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button--primary {
+  padding: 11px 18px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  white-space: nowrap;
+}
+
+.button--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 85%, black);
+}
+
+.button--ghost {
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.button--ghost:hover:not(:disabled) {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ---------- Liste ---------- */
+
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  padding: 10px 8px;
+  border-radius: 9px;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+/*
+  Die Trennlinie liegt auf einem Pseudo-Element statt auf border-top.
+  Mit border-top würde sie den abgerundeten Ecken folgen und wirkte
+  an den Enden abgeknickt.
+*/
+.item + .item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: var(--border);
+}
+
+.item:hover {
+  background: var(--bg);
+}
+
+.item--pending {
+  opacity: 0.55;
+}
+
+.item__label {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.item__checkbox {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.item__name {
+  min-width: 0;
+  overflow-wrap: anywhere; /* sehr lange Produktnamen dürfen die Zeile nicht sprengen */
+  transition: color 0.15s ease;
+}
+
+.item--bought .item__name {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: var(--text-muted);
+}
+
+.item__delete {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  /* Auf Touch-Geräten ist der Button immer sichtbar, mit Maus erst beim
+     Überfahren — sonst ist die Liste voller Symbole. */
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .item__delete {
+    opacity: 0;
+  }
+
+  .item:hover .item__delete,
+  .item__delete:focus-visible {
+    opacity: 1;
+  }
+}
+
+/* ---------- Zustände ---------- */
+
+.placeholder {
+  margin: 20px 0 4px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 9px;
+  font-size: 0.9rem;
+}
+
+.error-banner__text {
+  flex: 1 1 200px;
+}
+
+.error-banner__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.error-banner .button--ghost {
+  color: var(--danger);
+}
+
+/* Sichtbar für Screenreader, unsichtbar am Bildschirm. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .add-form {
+    flex-direction: column;
+  }
+
+  .button--primary {
+    width: 100%;
+  }
+}
